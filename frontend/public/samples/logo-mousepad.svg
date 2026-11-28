@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" font-family="Helvetica, Arial, sans-serif">
+<defs>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.4" fill="#e8a33d" opacity=".35"/></pattern>
+<linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#b9c3cc"/><stop offset=".35" stop-color="#eef2f5"/><stop offset=".7" stop-color="#a7b2bd"/><stop offset="1" stop-color="#cfd7de"/></linearGradient>
+<linearGradient id="dark" x1="0" x2="1"><stop offset="0" stop-color="#18222b"/><stop offset=".4" stop-color="#3a4752"/><stop offset="1" stop-color="#1c252e"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d39a62"/><stop offset="1" stop-color="#a96c3a"/></linearGradient>
+<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#b8892b"/><stop offset=".5" stop-color="#f1d27a"/><stop offset="1" stop-color="#b8892b"/></linearGradient>
+<pattern id="jute" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#d6b88a"/><path d="M0 3h6M3 0v6" stroke="#c4a372" stroke-width="1"/></pattern>
+<pattern id="wicker" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#b07a45"/><path d="M0 5q3.5-4 7 0t7 0" stroke="#8a5a2e" stroke-width="2" fill="none"/></pattern>
+</defs>
+<rect width="400" height="300" fill="#f1e8da"/><rect width="400" height="300" fill="url(#dots)"/>
+<ellipse cx="200" cy="264" rx="130" ry="11" fill="#13293d" opacity=".13"/>
+<rect x="80" y="70" width="240" height="180" rx="18" fill="#13293d"/><rect x="90" y="80" width="220" height="160" rx="12" fill="none" stroke="#e8a33d" stroke-width="2" stroke-dasharray="2 6"/><circle cx="150" cy="160" r="30" fill="#e8a33d"/><text x="150" y="166.0" text-anchor="middle" font-size="16.5" font-weight="700" fill="#13293d" letter-spacing=".5">LOGO</text><path d="M236 118 q30 0 30 40 v34 q0 26 -30 26 q-30 0 -30 -26 v-34 q0 -40 30 -40z" fill="#eef2f5"/><path d="M236 118 v40 M206 158 h60" stroke="#b3bcc5" stroke-width="2"/>
+<text x="390" y="292" text-anchor="end" font-size="10" fill="#5b6b7a" opacity=".75">Sample image</text>
+</svg>

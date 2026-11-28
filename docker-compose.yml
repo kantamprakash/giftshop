@@ -1,0 +1,50 @@
+# Production stack for the VPS. Copy .env.example to .env and fill it in first.
+# No ports are published: the shared Caddy container (network "playwrightlabs-cert_default")
+# routes gifts.tekworld.tech to giftshop-web and /api/* to giftshop-api. See deploy/Caddyfile.snippet.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: giftshop
+      POSTGRES_USER: giftshop
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes: [db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U giftshop"]
+      interval: 10s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    env_file: .env
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/giftshop
+      DB_USER: giftshop
+    volumes: [uploads:/data/uploads]
+    networks:
+      default: {}
+      proxy: { aliases: [giftshop-api] }
+
+  frontend:
+    build:
+      context: ./frontend
+      args: { NEXT_PUBLIC_SITE_URL: "${SITE_URL:?set SITE_URL in .env}" }
+    restart: unless-stopped
+    depends_on: [backend]
+    environment:
+      BACKEND_URL: http://backend:8080
+    networks:
+      default: {}
+      proxy: { aliases: [giftshop-web] }
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-playwrightlabs-cert_default}
+
+volumes:
+  db-data:
+  uploads:

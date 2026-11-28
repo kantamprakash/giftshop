@@ -1,0 +1,12 @@
+# Local development: just the database (on port 5433). Start backend with DB_URL=jdbc:postgresql://localhost:5433/giftshop. Run backend with ./mvnw spring-boot:run and frontend with npm run dev.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: giftshop
+      POSTGRES_USER: giftshop
+      POSTGRES_PASSWORD: giftshop
+    ports: ["5433:5432"]
+    volumes: [giftshop-dev-db:/var/lib/postgresql/data]
+volumes:
+  giftshop-dev-db:

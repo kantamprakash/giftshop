@@ -1,0 +1,7 @@
+.env
+.DS_Store
+backend/target/
+backend/data/
+frontend/node_modules/
+frontend/.next/
+frontend/next-env.d.ts
