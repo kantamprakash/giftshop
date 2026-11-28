@@ -1,0 +1,11 @@
+# Non-secret settings. Secrets (DB_PASSWORD, ADMIN_PASSWORD, MAIL_*) come from the
+# "giftshop-env" Secret, created from /opt/giftshop/.env (see README.md). Never commit it.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: giftshop-config
+data:
+  DB_URL: jdbc:postgresql://db:5432/giftshop
+  DB_USER: giftshop
+  STORAGE_DIR: /data/uploads
+  BACKEND_URL: http://backend:8080

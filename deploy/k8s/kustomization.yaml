@@ -1,0 +1,17 @@
+# kubectl apply -k deploy/k8s
+# build-and-deploy.sh rewrites the newTag values on each release.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: giftshop
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - postgres.yaml
+  - backend.yaml
+  - frontend.yaml
+  - ingress.yaml
+images:
+  - name: giftshop-backend
+    newTag: initial
+  - name: giftshop-frontend
+    newTag: initial

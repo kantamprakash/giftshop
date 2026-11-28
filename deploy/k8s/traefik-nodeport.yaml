@@ -1,0 +1,20 @@
+# NOT part of the kustomization. Copy to /var/lib/rancher/k3s/server/manifests/ BEFORE
+# installing k3s, so Traefik never tries to take ports 80/443 (the shared Caddy owns them).
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    service:
+      spec:
+        type: NodePort
+    ports:
+      web:
+        nodePort: 30080
+        forwardedHeaders:
+          # trust X-Forwarded-Proto/For from Caddy so the app still sees https
+          trustedIPs: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+      websecure:
+        nodePort: 30443

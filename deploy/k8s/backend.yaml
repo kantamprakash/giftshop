@@ -1,0 +1,61 @@
+# Spring Boot API. Uploaded images live on a ReadWriteOnce volume, so this runs as a
+# single replica with the Recreate strategy (old pod stops before the new one mounts it).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: uploads
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: { storage: 5Gi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector: { app: backend }
+  ports: [{ port: 8080, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: backend }
+  template:
+    metadata:
+      labels: { app: backend }
+    spec:
+      securityContext:
+        fsGroup: 1001          # lets the uid-1001 app user write to the uploads volume
+      containers:
+        - name: backend
+          image: giftshop-backend
+          imagePullPolicy: IfNotPresent   # images are imported locally, no registry
+          ports: [{ containerPort: 8080 }]
+          envFrom:
+            - secretRef: { name: giftshop-env }
+            - configMapRef: { name: giftshop-config }
+          volumeMounts:
+            - { name: uploads, mountPath: /data/uploads }
+          startupProbe:
+            httpGet: { path: /actuator/health, port: 8080 }
+            periodSeconds: 5
+            failureThreshold: 36       # up to 3 minutes for JVM start + Flyway
+          readinessProbe:
+            httpGet: { path: /actuator/health, port: 8080 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /actuator/health, port: 8080 }
+            periodSeconds: 20
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 100m, memory: 384Mi }
+            limits: { memory: 640Mi }   # JAVA_OPTS caps heap at 384m
+      volumes:
+        - name: uploads
+          persistentVolumeClaim: { claimName: uploads }
