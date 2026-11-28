@@ -1,0 +1,89 @@
+# code-server (VS Code in the browser) at https://code.tekworld.tech.
+# Caddy (TLS) -> Traefik NodePort 30080 -> Ingress -> Service -> Pod.
+# Password comes from Secret "code-server" (created on the VPS, see README.md).
+# The pod has no access to Docker, the host or other namespaces: only its own home volume.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: code-server-home
+  namespace: dev
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: { storage: 20Gi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: code-server
+  namespace: dev
+spec:
+  selector: { app: code-server }
+  ports: [{ port: 8080, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: code-server
+  namespace: dev
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector:
+    matchLabels: { app: code-server }
+  template:
+    metadata:
+      labels: { app: code-server }
+    spec:
+      automountServiceAccountToken: false   # no Kubernetes API access from the editor
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        # Terminals, the extension host and build tools signal their child processes,
+        # which containerd's AppArmor profile blocks on Ubuntu 26.04 (same as postgres).
+        appArmorProfile: { type: Unconfined }
+      containers:
+        - name: code-server
+          image: giftshop-code-server
+          imagePullPolicy: IfNotPresent
+          args: ["--bind-addr", "0.0.0.0:8080", "--auth", "password", "--disable-telemetry", "/home/coder/projects"]
+          env:
+            - name: PASSWORD
+              valueFrom: { secretKeyRef: { name: code-server, key: password } }
+          ports: [{ containerPort: 8080 }]
+          volumeMounts:
+            - { name: home, mountPath: /home/coder }
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          resources:
+            requests: { cpu: 200m, memory: 512Mi }
+            limits: { memory: 6Gi }
+      volumes:
+        - name: home
+          persistentVolumeClaim: { claimName: code-server-home }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: code-server
+  namespace: dev
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: code.tekworld.tech
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: code-server, port: { number: 8080 } } }
