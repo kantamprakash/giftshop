@@ -12,6 +12,7 @@ export const site = {
   whatsapp: "917995195661", // country code + number, no "+" or spaces
   email: "", // add a real address (e.g. hello@yourdomain) to show it on the site
   city: "Chennai",
+  founder: { name: "K. Harathi", title: "Founder, CEO & Managing Director" },
   areasServed: ["OMR", "Sholinganallur", "Perungudi", "Taramani", "Guindy", "Ambattur", "T. Nagar", "Anna Nagar"],
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 };
