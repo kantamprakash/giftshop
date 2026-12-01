@@ -14,7 +14,6 @@ const VALUES = [
 ];
 
 export default function AboutPage() {
-  const initials = site.founder.name.replace(/[^A-Z]/g, "").slice(0, 2);
   return (
     <>
       <PageHeader crumb="About Us" eyebrow="Our story · Woman-led business" title={`A ${site.city} gifting company built with care`}>
@@ -24,9 +23,14 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-12">
         <div className="grid items-center gap-8 rounded-lg border border-mist bg-white p-6 sm:p-10 md:grid-cols-[auto_1fr]">
-          <div className="mx-auto grid h-32 w-32 place-items-center rounded-full bg-brand text-4xl font-bold text-white" aria-hidden>
-            {initials}
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- small static portrait */}
+          <img
+            src="/founder-harathi.jpg"
+            alt={`${site.founder.name}, ${site.founder.title} of ${site.name}`}
+            width={224}
+            height={224}
+            className="mx-auto h-48 w-48 rounded-full object-cover shadow-md ring-4 ring-brand-tint sm:h-56 sm:w-56"
+          />
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-accent-dark">Meet our founder</p>
             <h2 className="mt-1 font-display text-2xl font-bold sm:text-3xl">{site.founder.name}</h2>
