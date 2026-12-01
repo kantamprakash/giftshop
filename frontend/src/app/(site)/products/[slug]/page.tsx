@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -29,11 +30,21 @@ async function ProductDetail({ params }: { params: PageProps<"/products/[slug]">
   const p = await getProduct((await params).slug);
   if (!p) notFound();
   return (
-    <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-2">
-      <ItemImage src={p.imageUrl} alt={p.name} label={CATEGORY_LABELS[p.category]} />
+    <section className="mx-auto max-w-6xl px-4 pb-12 pt-3">
+      <nav aria-label="Breadcrumb">
+        <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
+          <li><Link href="/" className="text-brand hover:underline">Home</Link></li>
+          <li aria-hidden>/</li>
+          <li><Link href="/corporate-gifts" className="text-brand hover:underline">All Products</Link></li>
+          <li aria-hidden>/</li>
+          <li aria-current="page">{p.name}</li>
+        </ol>
+      </nav>
+      <div className="mt-6 grid gap-10 lg:grid-cols-2">
+      <ItemImage src={p.imageUrl} alt={p.name} label={CATEGORY_LABELS[p.category]} className="rounded-md border border-mist" />
       <div>
-        <p className="text-sm font-semibold uppercase tracking-widest text-marigold-dark">{CATEGORY_LABELS[p.category]}</p>
-        <h1 className="mt-2 font-display text-4xl font-semibold">{p.name}</h1>
+        <p className="text-sm font-semibold uppercase tracking-widest text-brand">{CATEGORY_LABELS[p.category]}</p>
+        <h1 className="mt-2 font-display text-3xl font-bold">{p.name}</h1>
         <p className="mt-3 text-lg text-muted">{p.description ?? p.shortDescription}</p>
         <p className="mt-6">
           <span className="text-sm text-muted">Starting from </span>
@@ -45,7 +56,7 @@ async function ProductDetail({ params }: { params: PageProps<"/products/[slug]">
             <h2 className="mt-6 font-semibold">Customisation options</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               {p.customizationOptions.map((o) => (
-                <span key={o} className="rounded-full bg-marigold/15 px-3 py-1 text-sm">{o}</span>
+                <span key={o} className="rounded-full bg-accent/15 px-3 py-1 text-sm">{o}</span>
               ))}
             </div>
           </>
@@ -58,6 +69,7 @@ async function ProductDetail({ params }: { params: PageProps<"/products/[slug]">
           <AddToQuoteButton item={{ type: "PRODUCT", slug: p.slug, name: p.name, minOrderQty: p.minOrderQty, startingPrice: p.startingPrice }} />
           <a href={whatsappLink(`Hi, I'm interested in the ${p.name}.`)} className="btn-outline">Ask on WhatsApp</a>
         </div>
+      </div>
       </div>
     </section>
   );

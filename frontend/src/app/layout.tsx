@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Lato, Open_Sans } from "next/font/google";
 import { QuoteCartProvider } from "@/components/QuoteCart";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const heading = Fraunces({ variable: "--font-heading", subsets: ["latin"] });
-const body = Plus_Jakarta_Sans({ variable: "--font-body", subsets: ["latin"] });
+const heading = Open_Sans({ variable: "--font-heading", subsets: ["latin"], weight: ["600", "700"] });
+const body = Lato({ variable: "--font-body", subsets: ["latin"], weight: ["400", "700"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

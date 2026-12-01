@@ -13,18 +13,18 @@ export function Footer() {
         <div>
           <p className="font-semibold text-white">Gifts</p>
           <ul className="mt-2 space-y-1 text-sm">
-            <li><Link href="/welcome-kits" className="hover:text-marigold">Employee welcome kits</Link></li>
-            <li><Link href="/corporate-gifts" className="hover:text-marigold">Corporate gifts</Link></li>
-            <li><Link href="/gift-hampers" className="hover:text-marigold">Festive & client hampers</Link></li>
-            <li><Link href="/year-round-gifting" className="hover:text-marigold">Year-round gifting</Link></li>
+            <li><Link href="/welcome-kits" className="hover:text-accent">Employee welcome kits</Link></li>
+            <li><Link href="/corporate-gifts" className="hover:text-accent">Corporate gifts</Link></li>
+            <li><Link href="/gift-hampers" className="hover:text-accent">Festive & client hampers</Link></li>
+            <li><Link href="/year-round-gifting" className="hover:text-accent">Year-round gifting</Link></li>
           </ul>
         </div>
         <div>
           <p className="font-semibold text-white">Contact</p>
           <ul className="mt-2 space-y-1 text-sm">
-            <li><a href={whatsappLink()} className="hover:text-marigold">WhatsApp {site.phoneDisplay}</a></li>
-            <li><a href={`tel:${site.phone}`} className="hover:text-marigold">Call {site.phoneDisplay}</a></li>
-            {site.email && <li><a href={`mailto:${site.email}`} className="hover:text-marigold">{site.email}</a></li>}
+            <li><a href={whatsappLink()} className="hover:text-accent">WhatsApp {site.phoneDisplay}</a></li>
+            <li><a href={`tel:${site.phone}`} className="hover:text-accent">Call {site.phoneDisplay}</a></li>
+            {site.email && <li><a href={`mailto:${site.email}`} className="hover:text-accent">{site.email}</a></li>}
           </ul>
         </div>
         <div>

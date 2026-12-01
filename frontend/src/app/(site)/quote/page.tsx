@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function QuotePage() {
   return (
     <>
-      <PageHeader eyebrow="Free quote" title="Request a quotation">
+      <PageHeader crumb="Get a Quote" eyebrow="Free quote" title="Request a quotation">
         Tell us what you need. We&apos;ll reply within one working day with pricing and a design mock-up. No payment needed now.
       </PageHeader>
       <section className="mx-auto max-w-6xl px-4 py-10">

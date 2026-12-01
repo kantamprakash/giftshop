@@ -5,7 +5,7 @@ import { QUOTE_STATUSES, type Quote, type QuoteStatus } from "@/lib/types";
 import { AuthError, adminFetch, downloadFile } from "./adminApi";
 
 const STATUS_STYLE: Record<QuoteStatus, string> = {
-  NEW: "bg-marigold text-ink",
+  NEW: "bg-accent text-ink",
   CONTACTED: "bg-sky-100 text-sky-900",
   QUOTED: "bg-indigo-100 text-indigo-900",
   SAMPLE_SENT: "bg-purple-100 text-purple-900",
@@ -58,7 +58,7 @@ export function QuotesPanel({ onAuthError }: { onAuthError: () => void }) {
               <li key={q.id}>
                 <button
                   onClick={() => setSelected(q)}
-                  className={`w-full rounded-xl bg-white p-4 text-left shadow-sm hover:ring-2 hover:ring-marigold ${selected?.id === q.id ? "ring-2 ring-ink" : ""}`}
+                  className={`w-full rounded-xl bg-white p-4 text-left shadow-sm hover:ring-2 hover:ring-accent ${selected?.id === q.id ? "ring-2 ring-ink" : ""}`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <p className="font-semibold">{q.companyName}</p>
@@ -109,7 +109,7 @@ function QuoteDetail({ quote: q, onUpdated, onError }: { quote: Quote; onUpdated
   ];
 
   return (
-    <article className="rounded-2xl bg-white p-6 shadow-sm lg:sticky lg:top-6">
+    <article className="rounded-lg bg-white p-6 shadow-sm lg:sticky lg:top-6">
       <p className="text-sm text-muted">{q.reference} · received {new Date(q.createdAt).toLocaleString("en-IN")}</p>
       <h2 className="mt-1 font-display text-2xl font-semibold">{q.companyName}</h2>
       <div className="mt-3 flex flex-wrap gap-2">

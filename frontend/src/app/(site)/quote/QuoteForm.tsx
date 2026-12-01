@@ -76,7 +76,7 @@ export function QuoteForm() {
 
   if (state.kind === "done") {
     return (
-      <div className="mx-auto max-w-xl rounded-3xl bg-white p-8 text-center shadow-sm">
+      <div className="mx-auto max-w-xl rounded-xl bg-white p-8 text-center shadow-sm">
         <p className="text-4xl" aria-hidden>🎁</p>
         <h2 className="mt-3 font-display text-3xl font-semibold">Thank you! We&apos;ve got your request.</h2>
         <p className="mt-3 text-muted">
@@ -96,7 +96,7 @@ export function QuoteForm() {
   return (
     <form onSubmit={onSubmit} className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
       {/* Items */}
-      <div className="rounded-2xl bg-white p-6 shadow-sm lg:sticky lg:top-24 lg:self-start">
+      <div className="rounded-lg bg-white p-6 shadow-sm lg:sticky lg:top-24 lg:self-start">
         <h2 className="font-display text-xl font-semibold">Your selection</h2>
         {!ready ? null : items.length === 0 ? (
           <p className="mt-3 text-sm text-muted">
@@ -130,7 +130,7 @@ export function QuoteForm() {
                   />
                 </label>
                 {i.quantity < i.minOrderQty && (
-                  <p className="mt-1 text-xs text-marigold-dark">Below our usual minimum of {i.minOrderQty}. We&apos;ll check what&apos;s possible.</p>
+                  <p className="mt-1 text-xs text-brand">Below our usual minimum of {i.minOrderQty}. We&apos;ll check what&apos;s possible.</p>
                 )}
               </li>
             ))}
@@ -139,7 +139,7 @@ export function QuoteForm() {
       </div>
 
       {/* Details */}
-      <div className="rounded-2xl bg-white p-6 shadow-sm">
+      <div className="rounded-lg bg-white p-6 shadow-sm">
         <fieldset className="grid gap-4 sm:grid-cols-2">
           <legend className="mb-2 font-display text-xl font-semibold">Your details</legend>
           <Field label="Company name *" name="companyName" required autoComplete="organization" />
@@ -160,12 +160,12 @@ export function QuoteForm() {
           <legend className="mb-2 font-display text-xl font-semibold">Customisation & delivery</legend>
           <div>
             <label className="label" htmlFor="logo">Company logo</label>
-            <input id="logo" name="logo" type="file" accept=".png,.jpg,.jpeg,.webp,.svg,.pdf,.ai,.eps,.cdr" className="field file:mr-3 file:rounded-full file:border-0 file:bg-sand file:px-3 file:py-1" />
+            <input id="logo" name="logo" type="file" accept=".png,.jpg,.jpeg,.webp,.svg,.pdf,.ai,.eps,.cdr" className="field file:mr-3 file:rounded-full file:border-0 file:bg-mist file:px-3 file:py-1" />
             <p className="mt-1 text-xs text-muted">PNG, SVG, PDF or AI. Max 10 MB.</p>
           </div>
           <div>
             <label className="label" htmlFor="names">Employee names list</label>
-            <input id="names" name="names" type="file" accept=".csv,.xlsx,.xls,.txt,.pdf,.docx" className="field file:mr-3 file:rounded-full file:border-0 file:bg-sand file:px-3 file:py-1" />
+            <input id="names" name="names" type="file" accept=".csv,.xlsx,.xls,.txt,.pdf,.docx" className="field file:mr-3 file:rounded-full file:border-0 file:bg-mist file:px-3 file:py-1" />
             <p className="mt-1 text-xs text-muted">Excel or CSV, if each gift gets a name.</p>
           </div>
           <Field label="Brand colours" name="brandColours" placeholder="e.g. Navy #13293D, Orange" />

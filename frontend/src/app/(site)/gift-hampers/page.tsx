@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 export default function HampersPage() {
   return (
     <>
-      <PageHeader eyebrow="Festive & client gifting" title="Gift hampers for Diwali, Pongal, New Year & client thank-yous">
+      <PageHeader crumb="Gift Hampers" eyebrow="Festive & client gifting" title="Gift hampers for Diwali, Pongal, New Year & client thank-yous">
         Curated hampers in branded packaging, built around your budget per person.
       </PageHeader>
       <section className="mx-auto max-w-6xl px-4 py-12">
         <Suspense fallback={<GridSkeleton />}>
           <Hampers />
         </Suspense>
-        <p className="mt-6 rounded-xl bg-sand p-4 text-sm">
+        <p className="mt-6 rounded-xl bg-mist p-4 text-sm">
           <strong>Festive orders book up early.</strong> Request Diwali quotes at least 3–4 weeks before your distribution date.
         </p>
       </section>

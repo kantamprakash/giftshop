@@ -59,9 +59,9 @@ export function CatalogPanel({ kind, onAuthError }: { kind: Kind; onAuthError: (
         />
       )}
 
-      <div className="mt-4 overflow-x-auto rounded-2xl bg-white shadow-sm">
+      <div className="mt-4 overflow-x-auto rounded-lg bg-white shadow-sm">
         <table className="w-full text-sm">
-          <thead className="bg-sand text-left">
+          <thead className="bg-mist text-left">
             <tr>
               <th className="p-3">Name</th>
               <th className="p-3">{kind === "kits" ? "Type" : "Category"}</th>
@@ -132,7 +132,7 @@ function Editor({ kind, initial, onCancel, onSaved, onError }: {
   );
 
   return (
-    <form onSubmit={save} className="mt-4 grid gap-4 rounded-2xl border-2 border-marigold bg-white p-6 sm:grid-cols-2">
+    <form onSubmit={save} className="mt-4 grid gap-4 rounded-lg border-2 border-accent bg-white p-6 sm:grid-cols-2">
       <h2 className="font-display text-xl font-semibold sm:col-span-2">{isNew ? "New" : "Edit"} {kind === "kits" ? "kit" : "product"}</h2>
       {text("name", "Name *", { required: true })}
       {text("slug", "URL slug (auto from name if empty)", { pattern: "[a-z0-9]+(-[a-z0-9]+)*" })}

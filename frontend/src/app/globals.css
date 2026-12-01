@@ -1,13 +1,18 @@
 @import "tailwindcss";
 
+/* Print-shop style theme: purple primary, orange accent, slate text, light-grey surfaces. */
 @theme {
-  --color-ink: #13293d;
-  --color-ink-soft: #2a4560;
-  --color-marigold: #e8a33d;
-  --color-marigold-dark: #c7841f;
-  --color-cream: #fbf7f0;
-  --color-sand: #f1e8da;
-  --color-muted: #5b6b7a;
+  --color-ink: #39424e;
+  --color-ink-soft: #4b5563;
+  --color-brand: #662d91;
+  --color-brand-dark: #4f2271;
+  --color-brand-tint: #f4eef9;
+  --color-accent: #f47920;
+  --color-accent-dark: #d9640f;
+  --color-accent-deep: #b9540a;
+  --color-canvas: #f7f8fa;
+  --color-mist: #eff1f2;
+  --color-muted: #626b7f;
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
 }
@@ -17,31 +22,32 @@ html {
 }
 
 body {
-  background: var(--color-cream);
+  background: var(--color-canvas);
   color: var(--color-ink);
 }
 
-/* Kolam-inspired dotted pattern used behind hero sections */
-.kolam-dots {
-  background-image: radial-gradient(circle, rgb(232 163 61 / 0.35) 1.2px, transparent 1.3px);
+/* Soft dotted pattern used behind hero sections */
+.dots-bg {
+  background-color: var(--color-brand-tint);
+  background-image: radial-gradient(circle, rgb(102 45 145 / 0.12) 1.2px, transparent 1.3px);
   background-size: 22px 22px;
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marigold disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 text-sm font-bold tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-ink text-white hover:bg-ink-soft;
+  @apply btn bg-brand text-white hover:bg-brand-dark;
 }
 @utility btn-accent {
-  @apply btn bg-marigold text-ink hover:bg-marigold-dark;
+  @apply btn bg-accent-dark text-white hover:bg-accent-deep;
 }
 @utility btn-outline {
-  @apply btn border border-ink/20 bg-white text-ink hover:border-ink/50;
+  @apply btn border border-brand bg-white text-brand hover:bg-brand-tint;
 }
 @utility field {
-  @apply w-full rounded-lg border border-ink/15 bg-white px-3 py-2 text-sm outline-none focus:border-marigold focus:ring-2 focus:ring-marigold/30;
+  @apply w-full rounded border border-ink/20 bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20;
 }
 @utility label {
-  @apply mb-1 block text-sm font-medium text-ink;
+  @apply mb-1 block text-sm font-semibold text-ink;
 }

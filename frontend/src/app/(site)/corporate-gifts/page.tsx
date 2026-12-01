@@ -16,7 +16,7 @@ const CATEGORIES = Object.keys(CATEGORY_LABELS) as ProductCategory[];
 export default function CorporateGiftsPage({ searchParams }: PageProps<"/corporate-gifts">) {
   return (
     <>
-      <PageHeader eyebrow="Catalogue" title="Customisable corporate gifts">
+      <PageHeader crumb="All Products" eyebrow="Catalogue" title="Customisable corporate gifts">
         Every product can carry your logo; most can be personalised with names. Mix them into your own kit or order on their own.
       </PageHeader>
       <section className="mx-auto max-w-6xl px-4 py-10">
@@ -42,7 +42,7 @@ async function Catalogue({ searchParams }: { searchParams: PageProps<"/corporate
           <Chip key={c} href={`/corporate-gifts?category=${c}`} active={active === c}>{CATEGORY_LABELS[c]}</Chip>
         ))}
       </nav>
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {products.map((p) => <ProductCard key={p.slug} product={p} />)}
       </div>
       {products.length === 0 && <p className="mt-8 text-muted">No products in this category yet.</p>}
@@ -55,7 +55,7 @@ function Chip({ href, active, children }: { href: string; active: boolean; child
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`rounded-full border px-4 py-1.5 text-sm font-medium ${active ? "border-ink bg-ink text-white" : "border-ink/15 bg-white hover:border-ink/40"}`}
+      className={`rounded-full border px-4 py-1.5 text-sm font-medium ${active ? "border-brand bg-brand text-white" : "border-ink/15 bg-white hover:border-ink/40"}`}
     >
       {children}
     </Link>

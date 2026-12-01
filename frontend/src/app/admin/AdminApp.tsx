@@ -37,7 +37,7 @@ export function AdminApp() {
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium capitalize ${tab === t ? "bg-marigold text-ink" : "hover:bg-white/10"}`}
+                className={`rounded-full px-4 py-1.5 text-sm font-medium capitalize ${tab === t ? "bg-accent text-ink" : "hover:bg-white/10"}`}
               >
                 {t}
               </button>
@@ -79,7 +79,7 @@ function Login({ onSuccess }: { onSuccess: () => void }) {
 
   return (
     <div className="grid min-h-screen place-items-center px-4">
-      <form onSubmit={submit} className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-sm">
+      <form onSubmit={submit} className="w-full max-w-sm rounded-lg bg-white p-8 shadow-sm">
         <LogoMark size={44} />
         <h1 className="mt-3 font-display text-2xl font-semibold">{site.name} admin</h1>
         <label className="label mt-6" htmlFor="username">Username</label>

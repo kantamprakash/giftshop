@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function WelcomeKitsPage() {
   return (
     <>
-      <PageHeader eyebrow="Employee onboarding" title="Welcome kits your new joiners will actually use">
+      <PageHeader crumb="Welcome Kits" eyebrow="Employee onboarding" title="Welcome kits your new joiners will actually use">
         Branded with your logo, personalised with each employee&apos;s name, and delivered to your office ready for day one.
       </PageHeader>
       <section className="mx-auto max-w-6xl px-4 py-12">
